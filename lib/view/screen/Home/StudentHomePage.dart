@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class Studenthomepage extends StatelessWidget {
   const Studenthomepage({super.key});
@@ -74,39 +75,61 @@ class Studenthomepage extends StatelessWidget {
                 Directionality(
                   textDirection: TextDirection.rtl,
                   child: Column(
-                    children: const [
-                      ListTile(
+                    children: [
+                      const ListTile(
                         leading: Icon(Icons.home, color: Colors.white),
-                        title: Text('الرئيسية',
-                            style: TextStyle(color: Colors.white)),
+                        title: Text(
+                          'الرئيسية',
+                          style: TextStyle(color: Colors.white),
+                        ),
                       ),
-                      ListTile(
+                      const ListTile(
                         leading: Icon(Icons.settings, color: Colors.white),
-                        title: Text('الإعدادات',
-                            style: TextStyle(color: Colors.white)),
+                        title: Text(
+                          'الإعدادات',
+                          style: TextStyle(color: Colors.white),
+                        ),
                       ),
-                      ListTile(
-                        leading:
-                            Icon(Icons.table_rows_rounded, color: Colors.white),
-                        title: Text('الجدول',
-                            style: TextStyle(color: Colors.white)),
+                      const ListTile(
+                        leading: Icon(
+                          Icons.table_rows_rounded,
+                          color: Colors.white,
+                        ),
+                        title: Text(
+                          'الجدول',
+                          style: TextStyle(color: Colors.white),
+                        ),
                       ),
-                      ListTile(
-                        leading: Icon(Icons.notifications_active,
-                            color: Colors.white),
-                        title: Text('الإبلاغات',
-                            style: TextStyle(color: Colors.white)),
+                      const ListTile(
+                        leading: Icon(
+                          Icons.notifications_active,
+                          color: Colors.white,
+                        ),
+                        title: Text(
+                          'الإبلاغات',
+                          style: TextStyle(color: Colors.white),
+                        ),
                       ),
-                      ListTile(
-                        leading:
-                            Icon(Icons.grading_outlined, color: Colors.white),
-                        title: Text('الدرجات',
-                            style: TextStyle(color: Colors.white)),
+                      const ListTile(
+                        leading: Icon(
+                          Icons.grading_outlined,
+                          color: Colors.white,
+                        ),
+                        title: Text(
+                          'الدرجات',
+                          style: TextStyle(color: Colors.white),
+                        ),
                       ),
                       ListTile(
                         leading: Icon(Icons.logout, color: Colors.white),
-                        title: Text('تسجيل الخروج',
-                            style: TextStyle(color: Colors.white)),
+                        title: Text(
+                          'تسجيل الخروج',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        onTap: () async {
+                          await FirebaseAuth.instance.signOut();
+                          Navigator.pushReplacementNamed(context, '/selection');
+                        },
                       ),
                     ],
                   ),
@@ -122,16 +145,15 @@ class Studenthomepage extends StatelessWidget {
             for (int grade = 1; grade <= 6; grade++)
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text(
+                children: const [
+                  Text(
                     'لا توجد دروس ',
                     style: TextStyle(
                       fontSize: 24,
                       color: Color.fromARGB(255, 189, 12, 59),
                     ),
                   ),
-                  const SizedBox(height: 30),
-                  
+                  SizedBox(height: 30),
                 ],
               ),
           ],

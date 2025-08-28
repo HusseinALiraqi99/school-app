@@ -24,12 +24,12 @@ class _SignuptcState extends State<Signuptc> {
       );
 
       // بعد نجاح التسجيل ننتقل لصفحة الأستاذ
-      Navigator.pushReplacementNamed(context, '/homeTeacher');
+      Navigator.pushReplacementNamed(context, '/homeTeacher'); // للمدرس
     } catch (e) {
       // إذا حدث خطأ
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("خطأ: ${e.toString()}")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("خطأ: ${e.toString()}")));
     }
   }
 
@@ -37,112 +37,126 @@ class _SignuptcState extends State<Signuptc> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(height: 50),
-            SizedBox(
-              width: 100,
-              height: 100,
-              child: Image.asset('images/logo.png'),
-            ),
-            SizedBox(height: 20),
-            Text(
-              'مدرستي',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF215C9D),
-              ),
-            ),
-            SizedBox(height: 10),
-            Text('انشاء حساب بصفة استاذ', style: TextStyle(fontSize: 16)),
-            SizedBox(height: 30),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
 
-            // الاسم الثلاثي
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
-              child: TextField(
-                controller: nameController,
-                textDirection: TextDirection.rtl,
-                decoration: InputDecoration(
-                  labelText: 'الاسم الثلاثي',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  prefixIcon: Icon(Icons.input),
-                ),
-              ),
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
 
-            // البريد الإلكتروني
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
-              child: TextField(
-                controller: emailController,
-                textDirection: TextDirection.rtl,
-                keyboardType: TextInputType.emailAddress,
-                decoration: InputDecoration(
-                  labelText: 'البريد الالكتروني',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  prefixIcon: Icon(Icons.email),
-                ),
+            children: [
+              SizedBox(height: 50),
+              SizedBox(
+                width: 100,
+                height: 100,
+                child: Image.asset('images/logo.png'),
               ),
-            ),
-
-            // كلمة المرور
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
-              child: TextField(
-                controller: passwordController,
-                textDirection: TextDirection.rtl,
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: 'كلمة المرور',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  prefixIcon: Icon(Icons.lock),
-                ),
-              ),
-            ),
-
-            Text('اذا كان لديك حساب اعمل', style: TextStyle(fontSize: 14)),
-            TextButton(
-              onPressed: () {
-                Navigator.pushNamed(context, '/signin');
-              },
-              child: Text(
-                ' تسجيل دخول',
+              SizedBox(height: 20),
+              Text(
+                'مدرستي',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                   color: Color(0xFF215C9D),
-                  fontWeight: FontWeight.bold,
                 ),
               ),
-            ),
-            SizedBox(height: 20),
+              SizedBox(height: 10),
+              Text('انشاء حساب بصفة استاذ', style: TextStyle(fontSize: 16)),
+              SizedBox(height: 30),
 
-            // زر إنشاء الحساب
-            ElevatedButton(
-              onPressed: _signupTeacher,
-              child: Text(
-                ' انشاء حساب',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+              // الاسم الثلاثي
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 10,
+                ),
+                child: TextField(
+                  controller: nameController,
+                  textDirection: TextDirection.rtl,
+                  decoration: InputDecoration(
+                    labelText: 'الاسم الثلاثي',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    prefixIcon: Icon(Icons.input),
+                  ),
                 ),
               ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFF8BB82C),
-                padding: EdgeInsets.symmetric(horizontal: 90, vertical: 15),
-                textStyle: TextStyle(fontSize: 18),
+
+              // البريد الإلكتروني
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 10,
+                ),
+                child: TextField(
+                  controller: emailController,
+                  textDirection: TextDirection.rtl,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: InputDecoration(
+                    labelText: 'البريد الالكتروني',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    prefixIcon: Icon(Icons.email),
+                  ),
+                ),
               ),
-            ),
-          ],
+
+              // كلمة المرور
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 10,
+                ),
+                child: TextField(
+                  controller: passwordController,
+                  textDirection: TextDirection.rtl,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: 'كلمة المرور',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    prefixIcon: Icon(Icons.lock),
+                  ),
+                ),
+              ),
+
+              Text('اذا كان لديك حساب اعمل', style: TextStyle(fontSize: 14)),
+              TextButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/signintc');
+                },
+                child: Text(
+                  ' تسجيل دخول',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF215C9D),
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              SizedBox(height: 20),
+
+              // زر إنشاء الحساب
+              ElevatedButton(
+                onPressed: _signupTeacher,
+                child: Text(
+                  ' انشاء حساب',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color(0xFF8BB82C),
+                  padding: EdgeInsets.symmetric(horizontal: 90, vertical: 15),
+                  textStyle: TextStyle(fontSize: 18),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

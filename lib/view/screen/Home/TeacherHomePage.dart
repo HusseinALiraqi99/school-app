@@ -1,152 +1,90 @@
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:open_file/open_file.dart';
+import 'dart:io';
 
-class Teacherhomepage extends StatelessWidget {
+class Teacherhomepage extends StatefulWidget {
   const Teacherhomepage({super.key});
+
+  @override
+  State<Teacherhomepage> createState() => _TeacherhomepageState();
+}
+
+class _TeacherhomepageState extends State<Teacherhomepage> {
+  final Map<int, List<Map<String, String>>> filesPerGrade = {
+    1: [],
+    2: [],
+    3: [],
+    4: [],
+    5: [],
+    6: [],
+  };
+
+  Future<void> _pickFile(int grade) async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
+
+    if (result != null) {
+      String fileName = result.files.single.name;
+      String filePath = result.files.single.path!;
+
+      setState(() {
+        filesPerGrade[grade]!.add({
+          'name': fileName,
+          'path': filePath, // نخزن المسار المحلي
+        });
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 6, // عدد التبويبات
+      length: 6,
       child: Scaffold(
         appBar: AppBar(
-          title: const Center(
-            child: Text(
-              'الصفحة الرئيسية',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
+          title: const Text(
+            'الصفحة الرئيسية',
+            style: TextStyle(color: Colors.white),
           ),
           backgroundColor: const Color(0xFF8BB82C),
           bottom: TabBar(
             isScrollable: true,
             tabs: [
               for (int grade = 1; grade <= 6; grade++)
-                Tab(
-                  child: Text(
-                    'الصف $grade ابتدائي',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
+                Tab(text: 'الصف $grade ابتدائي'),
             ],
           ),
         ),
-
-        // القائمة الجانبية
-        endDrawer: Drawer(
-          child: Container(
-            color: const Color(0xFF2A3F85),
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                DrawerHeader(
-                  decoration: const BoxDecoration(color: Color(0xFF2A3F85)),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ClipOval(
-                        child: Image.asset(
-                          'images/logo.png',
-                          height: 80,
-                          width: 80,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'مدرستي',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // عناصر القائمة
-                Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: Column(
-                    children: const [
-                      ListTile(
-                        leading: Icon(Icons.home, color: Colors.white),
-                        title: Text('الرئيسية',
-                            style: TextStyle(color: Colors.white)),
-                      ),
-                      ListTile(
-                        leading: Icon(Icons.settings, color: Colors.white),
-                        title: Text('الإعدادات',
-                            style: TextStyle(color: Colors.white)),
-                      ),
-                      ListTile(
-                        leading:
-                            Icon(Icons.table_rows_rounded, color: Colors.white),
-                        title: Text('الجدول',
-                            style: TextStyle(color: Colors.white)),
-                      ),
-                      ListTile(
-                        leading: Icon(Icons.notifications_active,
-                            color: Colors.white),
-                        title: Text('الإبلاغات',
-                            style: TextStyle(color: Colors.white)),
-                      ),
-                      ListTile(
-                        leading:
-                            Icon(Icons.grading_outlined, color: Colors.white),
-                        title: Text('الدرجات',
-                            style: TextStyle(color: Colors.white)),
-                      ),
-                      ListTile(
-                        leading: Icon(Icons.logout, color: Colors.white),
-                        title: Text('تسجيل الخروج',
-                            style: TextStyle(color: Colors.white)),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-
-        // التبويبات
         body: TabBarView(
           children: [
             for (int grade = 1; grade <= 6; grade++)
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text(
-                    'لا توجد دروس ',
-                    style: TextStyle(
-                      fontSize: 24,
-                      color: Color.fromARGB(255, 189, 12, 59),
+              SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    ElevatedButton(
+                      onPressed: () => _pickFile(grade),
+                      child: const Text("إضافة ملف"),
                     ),
-                  ),
-                  const SizedBox(height: 30),
-                  ElevatedButton(
-                    onPressed: () async {
-                      FilePickerResult? result =
-                          await FilePicker.platform.pickFiles();
+                    const SizedBox(height: 20),
+                    ...filesPerGrade[grade]!.asMap().entries.map(
+                      (entry) {
+                        int index = entry.key + 1; // تسلسل الملف
+                        Map<String, String> file = entry.value;
 
-                      if (result != null) {
-                        String filePath = result.files.single.path!;
-                        print("تم اختيار الملف: $filePath");
-                      } else {
-                        print("لم يتم اختيار أي ملف");
-                      }
-                    },
-                    child: const Text("إضافة ملف"),
-                  ),
-                ],
+                        return Card(
+                          child: ListTile(
+                            title: Text("$index - ${file['name']}"),
+                            trailing: const Icon(Icons.open_in_new),
+                            onTap: () async {
+                              await OpenFile.open(file['path']); // يفتح الملف من الجهاز
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
           ],
         ),

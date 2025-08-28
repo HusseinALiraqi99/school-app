@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app/cubit/AuthCubit.dart';
@@ -25,17 +26,40 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(scaffoldBackgroundColor: Color(0xFFF5F5F5)),
-      initialRoute: '/', // يبدأ من شاشة البداية
+      home: AuthWrapper(), // بدل initialRoute بالـ Wrapper
       routes: {
-        '/': (context) => SplashScreen(),
         '/login': (context) => LoginScreen(),
         '/selection': (context) => Selectionpage(),
         '/signintc': (context) => Signintc(),
-        '/signuptc': (context) =>  Signuptc(),
+        '/signuptc': (context) => Signuptc(),
         '/homeTeacher': (context) => Teacherhomepage(),
         '/homeStudent': (context) => Studenthomepage(),
-        '/signinst': (context) => Singinst(),
-        '/signupst': (context) => singupst(),
+        '/signinst': (context) => Signinst(),
+        '/signupst': (context) => Signupst(),
+      },
+    );
+  }
+}
+
+/// Wrapper حتى نعرف إذا المستخدم مسجل أو لا
+class AuthWrapper extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<User?>(
+      stream: FirebaseAuth.instance.authStateChanges(),
+      builder: (context, snapshot) {
+        // إذا بعده يحمل
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return SplashScreen();
+        }
+        // إذا المستخدم مسجل دخول
+        if (snapshot.hasData) {
+          // هنا لازم تفرق بين طالب أو مدرس (ممكن تحفظ نوعه في Firestore)
+          // حالياً نفترض كل تسجيل يرجع للـ SelectionPage
+          return Selectionpage();
+        }
+        // إذا ماكو تسجيل دخول
+        return LoginScreen();
       },
     );
   }
