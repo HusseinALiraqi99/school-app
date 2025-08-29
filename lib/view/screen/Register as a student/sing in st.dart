@@ -21,7 +21,7 @@ class _SigninstState extends State<Signinst> {
       );
 
       // إذا نجح تسجيل الدخول يروح على واجهة الطالب
-      Navigator.pushReplacementNamed(context, '/homeStudent'); // للطالب
+      Navigator.pushReplacementNamed(context, '/homepage'); // للطالب
     } on FirebaseAuthException catch (e) {
       String message = '';
       if (e.code == 'user-not-found') {

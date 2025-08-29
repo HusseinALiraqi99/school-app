@@ -22,7 +22,7 @@ class _SignintcState extends State<Signintc> {
       );
 
       // الانتقال لصفحة الأستاذ بعد نجاح تسجيل الدخول
-      Navigator.pushReplacementNamed(context, '/homeTeacher'); // للمدرس
+      Navigator.pushReplacementNamed(context, '/homepage'); // للمدرس
     } on FirebaseAuthException catch (e) {
       // عرض رسالة الخطأ للمستخدم
       String message = '';

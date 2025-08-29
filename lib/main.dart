@@ -3,8 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app/cubit/AuthCubit.dart';
-import 'package:school_app/view/screen/Home/StudentHomePage.dart';
-import 'package:school_app/view/screen/Home/TeacherHomePage.dart';
+import 'package:school_app/view/screen/Home/homepage.dart';
 import 'package:school_app/view/screen/LoginScreen.dart';
 import 'package:school_app/view/screen/Register%20as%20a%20student/sing%20in%20st.dart';
 import 'package:school_app/view/screen/Register%20as%20a%20student/sing%20up%20st.dart';
@@ -32,8 +31,7 @@ class MyApp extends StatelessWidget {
         '/selection': (context) => Selectionpage(),
         '/signintc': (context) => Signintc(),
         '/signuptc': (context) => Signuptc(),
-        '/homeTeacher': (context) => Teacherhomepage(),
-        '/homeStudent': (context) => Studenthomepage(),
+        '/homepage': (context) => homepage(),
         '/signinst': (context) => Signinst(),
         '/signupst': (context) => Signupst(),
       },

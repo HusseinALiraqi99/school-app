@@ -3,14 +3,14 @@ import 'package:file_picker/file_picker.dart';
 import 'package:open_file/open_file.dart';
 import 'dart:io';
 
-class Teacherhomepage extends StatefulWidget {
-  const Teacherhomepage({super.key});
+class homepage extends StatefulWidget {
+  const homepage({super.key});
 
   @override
-  State<Teacherhomepage> createState() => _TeacherhomepageState();
+  State<homepage> createState() => _homepageState();
 }
 
-class _TeacherhomepageState extends State<Teacherhomepage> {
+class _homepageState extends State<homepage> {
   final Map<int, List<Map<String, String>>> filesPerGrade = {
     1: [],
     2: [],

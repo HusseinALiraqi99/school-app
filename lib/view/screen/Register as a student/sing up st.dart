@@ -24,7 +24,7 @@ class _SignupstState extends State<Signupst> {
       );
 
       // الانتقال لواجهة الطالب بعد النجاح
-      Navigator.pushReplacementNamed(context, '/homeStudent'); // للطالب
+      Navigator.pushReplacementNamed(context, '/homepage'); // للطالب
     } on FirebaseAuthException catch (e) {
       String message = '';
       if (e.code == 'weak-password') {

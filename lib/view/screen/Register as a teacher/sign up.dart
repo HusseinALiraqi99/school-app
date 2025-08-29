@@ -24,7 +24,7 @@ class _SignuptcState extends State<Signuptc> {
       );
 
       // بعد نجاح التسجيل ننتقل لصفحة الأستاذ
-      Navigator.pushReplacementNamed(context, '/homeTeacher'); // للمدرس
+      Navigator.pushReplacementNamed(context, '/homepage'); // للمدرس
     } catch (e) {
       // إذا حدث خطأ
       ScaffoldMessenger.of(
